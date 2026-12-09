@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="77" viewBox="0 0 96 98"><defs>
+ <linearGradient id="cloud" x1="0" y1="0" x2=".35" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f5f7fa"/><stop offset=".36" stop-color="#e3e8ec"/><stop offset="1" stop-color="#cbd4dc"/></linearGradient>
+ <linearGradient id="back" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#e8edf0"/><stop offset="1" stop-color="#bcc9d1"/></linearGradient>
+ <radialGradient id="sun" cx=".32" cy=".24" r=".85"><stop stop-color="#fff48b"/><stop offset=".5" stop-color="#ffdb30"/><stop offset="1" stop-color="#ffb600"/></radialGradient>
+ <linearGradient id="moon" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff0a0"/><stop offset=".45" stop-color="#f5cf57"/><stop offset="1" stop-color="#d69c2f"/></linearGradient>
+ <linearGradient id="drop" x1="0" y1="0" x2=".45" y2="1"><stop stop-color="#90edff"/><stop offset=".45" stop-color="#1bd6ff"/><stop offset="1" stop-color="#009fe3"/></linearGradient>
+ <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8edf0"/><stop offset="1" stop-color="#a7b3bc"/></linearGradient>
+ <linearGradient id="bolt" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fff677"/><stop offset="1" stop-color="#ffb000"/></linearGradient>
+ </defs><g transform="translate(0 0) scale(1)"><path d="M25 66C15 66 10 60 10 53C10 45 16 40 24 40C26 29 34 23 44 24C55 24 62 32 63 40C73 39 82 45 82 54C82 61 76 66 68 66Z" fill="url(#cloud)"/><path d="M15 53C15 46 21 43 28 44C29 34 36 28 44 28C53 28 58 34 59 41" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity=".48"/><path d="M21 64H69" stroke="#c6d2db" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></g><path d="M43 43C43 35 56 35 56 43C56 48 49 48 49 54M49 59V60" fill="none" stroke="#e1f8ff" stroke-width="4" stroke-linecap="round"/></svg>

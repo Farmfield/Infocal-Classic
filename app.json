@@ -1,0 +1,67 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1137729,
+    "appName": "Infocal Classic",
+    "appType": "watchface",
+    "version": {
+      "code": 33,
+      "name": "1.0.32"
+    },
+    "icon": "icon.png",
+    "cover": [
+      "preview.png"
+    ],
+    "vender": "Farmfield",
+    "description": "Editable Infocal Homage with Infocal or three-line fonts and Classic or Neo complications"
+  },
+  "runtime": {
+    "apiVersion": {
+      "minVersion": "1.0.0",
+      "target": "1.0.0",
+      "compatible": "1.0.0"
+    }
+  },
+  "permissions": [],
+  "targets": {
+    "active-max": {
+      "designWidth": 480,
+      "module": {
+        "watchface": {
+          "path": "watchface/index",
+          "main": 1,
+          "editable": 1,
+          "lockscreen": 1
+        }
+      },
+      "platforms": [
+        {
+          "name": "Active Max",
+          "deviceSource": 10813697
+        },
+        {
+          "name": "Active Max",
+          "deviceSource": 10813699
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568512
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568513
+        },
+        {
+          "name": "Balance 2",
+          "deviceSource": 9568515
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Infocal Classic"
+    }
+  },
+  "defaultLanguage": "en-US"
+}
