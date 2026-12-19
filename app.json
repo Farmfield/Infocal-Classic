@@ -2,18 +2,18 @@
   "configVersion": "v3",
   "app": {
     "appId": 1137729,
-    "appName": "Infocal Classic",
+    "appName": "Infocal Z",
     "appType": "watchface",
     "version": {
-      "code": 34,
-      "name": "1.1.0"
+      "name": "1.2.0",
+      "code": 35
     },
     "icon": "icon.png",
     "cover": [
       "preview.png"
     ],
     "vender": "Farmfield",
-    "description": "Editable Infocal Classic with Infocal numerals, Classic or Neo complications, Balance Timer countdown, Health Overview shortcut and round-screen support"
+    "description": "Editable Infocal Z with Infocal numerals, Classic or Neo complications, Face Timer countdown, Health Overview shortcut and round-screen support"
   },
   "runtime": {
     "apiVersion": {
@@ -297,7 +297,7 @@
   },
   "i18n": {
     "en-US": {
-      "appName": "Infocal Classic"
+      "appName": "Infocal Z"
     }
   },
   "defaultLanguage": "en-US"

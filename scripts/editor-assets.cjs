@@ -1,6 +1,6 @@
-// Regenerates the native Infocal Classic editor artwork for the 13 settings rows
+// Regenerates the native Infocal Z editor artwork for the 13 settings rows
 // (six fields, main/accent/background colours, height lines, weather, heart, markers).
-// The Font (time type) row is intentionally removed: Infocal Classic always uses its own font.
+// The Font (time type) row is intentionally removed: Infocal Z always uses its own font.
 // Requires sharp. Writes assets/r480/edit; run scripts/build-resolution-assets.cjs afterwards.
 const fs = require('fs');
 const path = require('path');
@@ -62,12 +62,12 @@ async function main() {
     await png(`classic-select-${slot}.png`, w, ROW_HEIGHT, `<rect x="1.5" y="1.5" width="${w - 3}" height="21" rx="6" fill="none" stroke="#71bfca" stroke-width="2"/>`);
     await png(`classic-unselect-${slot}.png`, w, ROW_HEIGHT, `<rect x="1" y="1" width="${w - 2}" height="22" rx="6" fill="none" stroke="#29464b" stroke-width="1"/>`);
   }
-  await png('classic-mask.png', 480, 480, '<rect width="480" height="480" fill="black"/><text x="240" y="37" text-anchor="middle" font-family="Arial" font-size="25" fill="#f4f6f5">Infocal Classic</text><text x="240" y="452" text-anchor="middle" font-family="Arial" font-size="17" fill="#93a6aa">Tap a row to change</text>');
+  await png('classic-mask.png', 480, 480, '<rect width="480" height="480" fill="black"/><text x="240" y="37" text-anchor="middle" font-family="Arial" font-size="25" fill="#f4f6f5">Infocal Z</text><text x="240" y="452" text-anchor="middle" font-family="Arial" font-size="17" fill="#93a6aa">Tap a row to change</text>');
   await png('tip.png', 360, 32, '<rect width="360" height="32" fill="#000000"/>');
   if (!foreground) await png('foreground.png', 480, 480, '');
   fs.mkdirSync(path.join(project, 'source'), { recursive: true });
   fs.writeFileSync(path.join(project, 'source/editor-options.json'), JSON.stringify({ editWidths: widths, editTop: EDIT_TOP, editRowHeight: ROW_HEIGHT }, null, 2) + '\n');
-  console.log('Infocal Classic editor artwork generated:', ROWS.length, 'rows, widths', widths.join(','));
+  console.log('Infocal Z editor artwork generated:', ROWS.length, 'rows, widths', widths.join(','));
 }
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
 module.exports = { ROWS, COLOURS, BACKGROUNDS, FIELDS };

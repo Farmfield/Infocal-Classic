@@ -90,7 +90,7 @@ function sandbox({ width = 480, settings = {}, shared = true, installed = [], in
 test('manifest keeps the registered identity with three native-resolution targets', () => {
   assert.equal(manifest.app.appType, 'watchface');
   assert.equal(manifest.app.appId, 1137729);
-  assert.deepEqual(manifest.app.version, { code: 34, name: '1.1.0' });
+  assert.deepEqual(manifest.app.version, { code: 35, name: '1.2.0' });
   assert.equal(manifest.app.version.name, require('../package.json').version);
   assert.ok(Number(manifest.runtime.apiVersion.minVersion.split('.')[0]) <= 2, 'API 2.0 runtime keeps T-Rex 2 (API 2.1) compatibility');
   for (const permission of ['data:os.device.info', 'data:user.hd.heart_rate', 'data:user.hd.step', 'data:user.hd.distance', 'data:user.hd.calorie']) {
@@ -115,7 +115,7 @@ test('runtime keeps Infocal features and drops the three-line font setting', () 
   assert.match(runtime, /heightLines/);
   assert.match(runtime, /infocal\/aod-minute\//);
   assert.match(runtime, /getDeviceInfo/);
-  assert.match(runtime, /Balance Timer/);
+  assert.match(runtime, /Face Timer/);
   assert.match(runtime, /Health Overview/);
   assert.match(runtime, /readSharedTimer/);
   assert.match(runtime, /TIMER_ZONE_BOXES/);
@@ -144,7 +144,7 @@ test('committed assets include layered themes, 13 editor rows and native 466/454
 });
 
 test('normal face renders Infocal digits, rim fields, heart meter and shortcuts', () => {
-  const s = sandbox({ installed: ['Health Overview', 'Balance Timer'] });
+  const s = sandbox({ installed: ['Health Overview', 'Face Timer'] });
   assert.equal(s.widgets.filter(w => w.widgetType === 'WATCHFACE_EDIT_GROUP').length, 13);
   const groups = s.widgets.filter(w => w.widgetType === 'WATCHFACE_EDIT_GROUP');
   assert.deepEqual(groups.map(g => g.edit_id), [201, 202, 203, 204, 205, 206, 307, 308, 309, 310, 311, 312, 314]);
@@ -170,8 +170,8 @@ test('normal face renders Infocal digits, rim fields, heart meter and shortcuts'
   assert.deepEqual(offline.launched, []);
 });
 
-test('Balance Timer countdown replaces the World time field while running', () => {
-  const s = sandbox({ installed: ['Balance Timer'] });
+test('Face Timer countdown replaces the World time field while running', () => {
+  const s = sandbox({ installed: ['Face Timer'] });
   assert.match(s.slotText(1), /^EST\. 04:09/);
   s.setTimerState(JSON.stringify({ version: 1, state: 'running', durationSeconds: 300, endMs: 100000 + 65000, token: 'abc' }));
   s.delegate.resume_call();

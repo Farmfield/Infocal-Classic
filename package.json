@@ -1,9 +1,9 @@
 {
-  "name": "infocal-classic-watchface",
-  "version": "1.1.0",
+  "name": "infocal-z-watchface",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "Editable Infocal Classic watch face with Infocal numerals, Balance Timer countdown and Health Overview shortcut",
+  "description": "Editable Infocal Z watch face with Infocal numerals, Face Timer countdown and Health Overview shortcut",
   "scripts": {
     "artwork": "node scripts/editor-assets.cjs && node scripts/build-resolution-assets.cjs",
     "assets:res": "node scripts/build-resolution-assets.cjs",

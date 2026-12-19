@@ -1,5 +1,5 @@
-// Infocal Classic: modern API bridge (API 2.0+), native 480/466/454 scaling, Infocal font only,
-// Balance Timer countdown in the World-time field and Health Overview shortcut on the heart-rate area.
+// Infocal Z: modern API bridge (API 2.0+), native 480/466/454 scaling, Infocal font only,
+// Face Timer countdown in the World-time field and Health Overview shortcut on the heart-rate area.
 // Modern API bridge (API 2.0+): maps @zos modules onto the hmUI/hmSensor/hmSetting/hmApp/hmFS/timer
 // globals used by the renderer. Optional modules (share-storage, fs, world clock, device info)
 // degrade gracefully on older firmware; app shortcuts only launch when the target app is installed.
@@ -80,7 +80,7 @@ const hmSensor = {
 }
 const timer = { createTimer: (_, repeat, callback) => setInterval(callback, repeat), stopTimer: id => clearInterval(id) }
 
-// Companion app IDs. Balance Timer publishes its countdown in shared storage scope 'balance21-timer'
+// Companion app IDs. Face Timer publishes its countdown in shared storage scope 'balance21-timer'
 // and in timer-state.json (API 3.0+ share-storage; unavailable firmware shows the world clock only).
 const TIMER_APP_ID = 1139772
 const HEALTH_APP_ID = 1139582
@@ -551,10 +551,10 @@ WatchFace({
       type: hmUI.data_type.WEATHER_CURRENT,
       show_level: hmUI.show_level.ONLY_NORMAL
     })
-    // Transparent hit zones: World-time rim slot opens Balance Timer, heart-rate area opens Health Overview.
+    // Transparent hit zones: World-time rim slot opens Face Timer, heart-rate area opens Health Overview.
     timerZones=TIMER_ZONE_BOXES.map(box=>{
       const zone=createWidget(hmUI.widget.IMG,{x:box[0],y:box[1],w:box[2],h:box[3],src:'weather-tap.png',show_level:hmUI.show_level.ONLY_NORMAL})
-      zone.addEventListener(hmUI.event.CLICK_UP,()=>{if(normalVisible())hmApp.startApp({appid:TIMER_APP_ID,url:'page/index',name:'Balance Timer'})})
+      zone.addEventListener(hmUI.event.CLICK_UP,()=>{if(normalVisible())hmApp.startApp({appid:TIMER_APP_ID,url:'page/index',name:'Face Timer'})})
       return zone
     })
     updateTimerZones()
