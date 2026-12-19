@@ -1,77 +1,50 @@
 # Infocal Classic
 
-## Build (standalone repo)
+Version **1.1.0**, app ID **1137729**. Round-screen Amazfit watch face: 480×480 (Balance 2 family, Balance 3, Balance, Active Max, Cheetah Pro, T-Rex 3 family and others), 466×466 (Active 3 Premium, Cheetah 2 Pro, T-Rex 3 Pro 44 mm, T-Rex Dual Solar) and 454×454 (T-Rex 2, Cheetah Round, T-Rex Ultra). Each target ships native-resolution artwork under `assets/r480`, `assets/r466` and `assets/r454`; widget geometry is written in a 480-pixel reference space and scaled at runtime from the device width.
+
+## 1.1.0
+
+- **Time type / Font setting removed.** The face always uses the **Infocal font** (white filled hours, coloured outline minutes). The Neo three-line font assets and editor row are gone; the editor has 13 rows.
+- **Balance Timer countdown.** Any edge slot set to **World time** shows the first world clock normally (`EST.` label with New York/Washington DST-aware fallback) and switches to `TMR MM:SS` / `TMR H:MM:SS` while Balance Timer (app ID 1139772) runs. Tapping that slot opens Balance Timer when installed.
+- **Health Overview shortcut.** Tapping the heart-rate area opens Health Overview (app ID 1139582) when installed. Launches are checked with `getAppIdByName`, so nothing happens when a companion app is absent.
+- **Modern API runtime.** The committed runtime now uses the API 2.0 bridge in `modern-adapter.txt` (hmUI/hmSensor/hmSetting/hmApp/hmFS/timer mapped from `@zos/*`, guarded `@zos/share-storage`). API 2.0 keeps T-Rex 2 (API 2.1) compatibility; on firmware without share-storage the World time slot shows world time only. Only an active countdown gets a one-second interval, stopped in AOD/pause/destroy and when the timer ends.
+- **Three native resolutions** with runtime scaling and the full 56-source device catalogue from `scripts/device-catalogue.cjs`.
+
+## Editor settings
+
+Thirteen compact native rows (long-press the face, open the pencil/edit screen):
+
+- **Top, Top right, Bottom right, Bottom, Bottom left, Top left** — six edge fields, each opening a native full-screen list: Date, World time, Distance, Battery, Steps, Next sunrise / sunset, Calories, Heart rate, Temperature, Sunrise, Sunset, Empty. Defaults: Date, World time, Distance, Battery, Steps, Next sunrise / sunset.
+- **Main** (default Teal), **Accent** (default Orange), **Background** (default Black) — 20 Neo colours (Background also includes Black).
+- **Height lines** — Off / On (default On, normal face contours only).
+- **Weather** — Classic / Neo.
+- **Heart** — Classic / Neo.
+- **Markers** — Edge lines (default) / Ticks / None.
+- **AOD** — the selected time font continues in grey outline on black with no height lines or ticks. Normal listeners detach in AOD; the minute path reads only hour/minute and updates changed digits.
+
+Default normal face keeps the Homage design: six curved edge fields, teal inner field lines, orange dividers, outline weather icon, six-zone heart meter, topographic contours and black background. Weather keeps its native app shortcut; heart display uses the 50–130 bpm passive `HEART.last` scale. Main/accent/background and style choices use pre-generated theme variants. Field lists keep 36/34px list text; rows use 24px height and 23px overview labels.
+
+## Build
 
 ```powershell
 npm install
-npm run build
 npm test
+npm run build
+npm run verify
 npm run preview
 ```
 
-The committed `assets/` and `watchface/index.js` are the current 1.0.32 output.
-The full artwork generator (`classic-assets.cjs`) depends on the Neo face
-sources in the Amazfit_Dev workspace and is not included here. The bundled
-smoke test verifies the manifest, runtime features and committed assets.
+`watchface/index.js` is generated from the modern adapter and the frozen renderer logic; the committed `assets/` are the current output. `npm run artwork` regenerates the 13-row editor artwork (`scripts/editor-assets.cjs`) and rescales `assets/r466`/`assets/r454` (`scripts/build-resolution-assets.cjs`); the original `classic-assets.cjs` depends on Neo face sources in the Amazfit_Dev workspace and is not included here. `npm run build` builds every declared target; `npm run verify [zab]` checks packaged assets, device sources and editor rows. `npm run preview` uploads a Balance 2 developer preview and regenerates the QR files.
 
-Version 1.0.23 adds the live temperature dot to Neo weather using the hardware-tested native IMG_LEVEL / WEATHER_CURRENT binding (method B). The 101 transparent 144x14 frames put a white dot on the 130px rail from its low to high end, at y157. There is no JS-set level, guessed current temperature, new timer or extra weather-query schedule. The marker is hidden for Classic weather or missing/degenerate forecast bounds. Current-temperature getters remain optional for text centring only. Hardware demo observations verified B at the daily high and at -2 within -4..-1 (two-thirds), plus the battery frame control at 57% and 97%. Approved artwork, scaled glyphs, layout, height lines and lean outline-only AOD are unchanged.
+`tests/runtime.test.cjs` covers the manifest/targets, packaged assets, editor rows, edge slot configuration, Balance Timer countdown in any World time slot, Health Overview tap and installed-app guards, colour/theme updates, 466/454 scaling and AOD behaviour.
 
-Version 1.0.22 rebuilds the approved 1.0.21 face with unchanged runtime, contour assets, temperature glyph fixes and 4px upward move. Offline Classic previews now simulate the unavailable current-temperature getter, so they no longer show the mock forecast-range dot. The watchface continues to hide that marker unless a genuine current reading is available; native temperature display remains bound to WEATHER_CURRENT.
+## History
 
-Version 1.0.21 fixes the distorted Neo temperature degree/minus: all temperature glyphs now scale from their actual PNG metadata, including trimmed source widths (minus 14 to 13px, degree 10 to 9px), retaining the requested 90% size. Group centring uses the corrected advances. Neo icon and current temperature move up exactly 4px (icon y92 to 88, temperature y103 to 99). Approved 85% icons, Classic weather, range/labels, time, AOD and refresh logic are unchanged.
+- 1.0.1–1.0.32: original Infocal Classic development (native settings, Neo weather, scaled Infocal digits, minute outlines, battery/refresh optimisations, three-line font option, latest-firmware Balance 2 device sources). Earlier 1.0.x notes are preserved in git history.
+- **1.1.0**: removed Font/Time type setting (Infocal font only), added Balance Timer countdown and Health Overview shortcut, migrated to the modern API 2.0 bridge, added native 466/454 artwork and the full round-screen device catalogue.
 
-Version 1.0.20 installs the approved neutral weather set for Neo weather: pale grey clouds with a subtle blue tint, darker rear clouds, short teardrops, grey wind, foreground lightning with separated precipitation, and gold moons/stars. The icon is scaled to 85% (75x77 to 64x65), and current-temperature digits/minus/degree to 90% (45px canvas to 41px). The pair recentres together with the established 3px horizontal gap, preserving vertical centres to the nearest pixel. Min/max labels and forecast rail, Classic weather, AOD and battery optimisations are unchanged. Production assets are reproducibly generated by scripts/weather-app-approved.cjs, invoked by classic-assets.cjs; original artwork and review drafts are retained.
+Infocal digit source: https://github.com/RyanDam/Infocal/tree/master/resources-round-390x390/fonts — bigdigigarmin.png and bigdigigarmin.fntc. MIT license, Copyright (c) 2020 Dam Vu Duy. Original notice is retained in source-fonts/LICENSE-Infocal.txt and packaged as Infocal-font-license.txt.
 
-Version 1.0.19 replaces only Neo-style weather artwork with an original set inspired by the supplied Amazfit Weather app screenshot: shaded cyan-blue clouds, yellow sun, violet moon, cyan rain/snow, and yellow lightning. All 29 Zepp condition indices have transparent 75x77 PNGs, centred within the existing bounds. The generator is scripts/weather-app-icons.cjs and is called by classic-assets.cjs. The previous weather-neo-small assets are retained for a simple rollback. Classic outline weather, all geometry, refresh optimisations and the lean outline AOD from 1.0.18 are unchanged.
+## License
 
-Version 1.0.18 optimizes normal refreshes: sensor events update only their own selected fields (and the central heart meter), settings are read on build/resume, heart/weather properties are cached with appearance-aware keys, and rim glyphs update individually. Minute callbacks retain a full data fallback without settings reads; normal listeners stop on pause/AOD. AOD is now black with four grey minute-outline digits only: no contours or ticks, and both fonts retain normal-face geometry. The Height lines setting now affects only the normal face. No timers, active measurements or custom network polling were added.
-
-Version 1.0.17 uses v15's Infocal font height reduced by 5% (121×0.95→115px), not v16's taller 133px height. Width and spacing remain unchanged; clock stays vertically centred and AOD matches exactly. Other design/settings match v15.
-
-Version 1.0.16 makes the Infocal font another 10% taller (121→133px sprite height), retaining the same width, spacing and vertical centre. AOD matches exactly. Three-line font and weather unchanged.
-
-Version 1.0.15 increases the Infocal font's height by 15% (105→121px sprite height) without changing widths or spacing. The established vertical centre is retained to the nearest pixel. Normal and AOD share the exact same geometry. Three-line font and weather are unchanged.
-
-Version 1.0.14 moves the Neo weather icon and current temperature down 5px, retaining their horizontal alignment and 3px gap. Low/high labels each move 4px inward toward the unchanged forecast rail. Classic weather, fonts and AOD unchanged.
-
-Version 1.0.13 makes the three-line font another 10% taller (110→121px sprite height), with identical widths and spacing. Its vertical centre is preserved to the nearest pixel; AOD uses the same geometry. Infocal font and weather remain unchanged.
-
-Version 1.0.12 increases the Infocal font by 3% uniformly from 1.0.11 (105px sprite height), and makes the Neo three-line font 8% taller with exactly the same width (110px height). Digit spacing stays unchanged. Each font has its own vertically centred geometry, shared exactly with AOD. Neo weather alone uses a 13%-smaller icon (75×77px) with a 3px horizontal gap to temperature; the Classic weather layout is unchanged. Both fonts pass all 1,440 times against actual tick artwork with a one-pixel guard. Native settings, contours and AOD update isolation are retained.
-
-Version 1.0.11 delivers the uniform 85% clock from 1.0.10, with all 1,440 times checked for both fonts against the inner tick ring. Worst-case visible ink has approximately 5px clearance. Weather icons now have explicit style-specific bounds (58×60 Classic, 86×89 Neo), are created above the temperature widget and are repainted after temperature updates, preventing inherited small bounds/clipping. Main/AOD time geometry is identical. Neo's full-size source font is preserved separately so Classic scaling does not alter Neo builds.
-
-Version 1.0.10 restores the 1.0.8 wider font proportions and scales the complete clock uniformly to 85%: digit width, height, padding, outline weight and gaps. Clock centre is preserved (102px sprite height at y185). Both font choices and AOD use matching dimensions and positions. Restored AOD ticks and Neo-matched contours from 1.0.9 remain unchanged.
-
-Version 1.0.9 narrows both time fonts to 90% of their 1.0.8 width, retaining height and centring. Normal contours now use Neo's exact HSL palette mapping and original opacity, independent of Classic's 20%-darker teal. AOD ticks are restored as an explicit static layer (uniform major lengths, no six outward extensions), separate from Neo's contour-only background. No added AOD updates or sensor reads.
-
-Version 1.0.8 fixes Infocal glyph cropping introduced by 1.0.7: explicit fit=fill stretches the digit horizontally without preserving/cropping its source aspect ratio. Applied to filled glyph extraction, supersampled outlines and outline downsampling. Retains 15% wider digits and the original full vertical shape, height and baseline. Other settings/artwork unchanged.
-
-Version 1.0.7 widens both time-font choices by 15% horizontally, in normal and AOD modes. Height, baseline, vertical position and inter-digit gaps stay unchanged; centring uses the actual new sprite widths. Infocal minute outlines are regenerated around the widened glyphs with a uniform 4px contour. Other elements unchanged.
-
-Version 1.0.6 removes the six outward extensions from the normal-face inner tick ring: every five-minute tick now spans radius 170–179px. Minor ticks retain 175–179px. All inner ticks are 15% darker (#a3b0b1 major, #829597 minor). Outer rounded separators grow from 6px to 8px width (1px around their previous silhouette), retaining the full selected accent colour. AOD retains the existing Neo artwork.
-
-Version 1.0.5 replaces square-kernel minute outlining with a constant Euclidean 4px inset at 4x resolution, antialiased back to native size. This avoids the diagonal/corner weight variation of the old square erosion. Includes the always-visible accent-coloured separator fix from 1.0.4. Time size, spacing and filled hour digits are unchanged.
-
-Version 1.0.4 keeps the six outer separator ticks visible in all marker modes, using the selected accent colour. Markers now switches only the inner edge arcs versus inner tick ring versus neither. AOD unchanged.
-
-Version 1.0.3 adds native Markers cycling: Edge lines (Homage arcs and rounded dividers, default), Ticks (Faint's 60-tick ring including the six outward extensions), or None. This applies to the normal face; AOD retains Neo's faint tick ring. Fourteen settings rows use 26px height and 23px overview labels, keeping all rows within the round screen. Includes all 1.0.2 changes below.
-
-Version 1.0.2 adopts Neo 1.0.11's native settings: full-screen lists for the six fields, in-place cycling for colours, Height lines, styles and font. Custom buttons and colour-file storage are removed. Infocal minute outlines are doubled (2px→4px inner contour); Classic's Teal changes from #2995a6 to #217785, approximately 20% darker, including matching font/gradient assets. Classic weather shifts the temperature group 8px right to centre the numeric part under the icon independent of the degree sign and digit count. Neo weather layout is unchanged.
-
-Version 1.0.1 adopts Neo 1.0.7's custom five-choice-per-page colour picker for Main, Accent and Background, with labelled swatches and Back/Prev/Next. Classic's font and complication style choices stay native, alongside the working edge and Height lines groups. Colour settings are read once at build and saved only on explicit selection, in Classic's own classic-colours.bin file. Failed saves retain the previous colours and show an error. Face design and AOD behaviour unchanged; hardware button delivery still needs checking.
-
-Separate personal watchface based on Infocal Homage's design. Registered Zepp app ID **1137729**, November 22, 2026. No store submission is intended or authorized.
-
-Default normal face: Homage's six curved edge fields, teal inner field lines, orange dividers, outline weather icon, six-zone heart meter, topographic contours and black background. Divider ends are rounded. The default time font is **Infocal font**: white filled hours and coloured outline minutes, derived from the original Infocal bitmap font artwork. **Neo three-line** is selectable. Both retain the established 98px visible numeral height and shared baseline.
-
-Settings use local Neo 1.0.11's native groups: the six fields open full-screen lists; Main, Accent, Background, Height lines, Font, Weather, Heart and Markers cycle in place. No custom buttons or colour-file storage remain. Fourteen rows fit inside the round screen, with widths adjusted near the top/bottom and 23px overview text; field lists keep Neo's 36/34px text. Defaults preserve Homage. Hardware verification remains necessary.
-
-Main/accent each offer Neo's 20 colours. Background offers Black plus those 20 colours and applies only to the normal face. Height lines On/Off affects normal-face contours only. Weather retains its app shortcut. Heart display remains the personal 50–130 bpm scale, using passive LAST readings.
-
-AOD uses the selected time font in grey outline for both hours and minutes, on black with no height lines or ticks. Only the font preference is read once at cold AOD launch. Normal listeners detach in AOD; its minute path reads only hour/minute and updates changed digits. No polling timers or continuous heart measurement.
-
-Build: `node scripts/classic-assets.cjs`, `node scripts/test-classic.cjs`, `node scripts/test-classic-assets.cjs`, `node scripts/test-classic-battery.cjs`, `node scripts/test-classic-weather.cjs`, `node scripts/neo-preview.cjs --classic`. The asset builder uses existing Neo assets and Homage icon/font assets without changing either original face.
-
-Infocal digit source: https://github.com/RyanDam/Infocal/tree/master/resources-round-390x390/fonts — bigdigigarmin.png and bigdigigarmin.fntc. MIT license, Copyright (c) 2020 Dam Vu Duy. Original notice is retained in source-fonts/LICENSE-Infocal.txt and packaged as Infocal-font-license.txt. Filled source digits are rasterized into common-height sprites; minute outlines are derived from their alpha contours. Neo's existing three-line artwork remains unchanged.
-
-Battery-pass validation (1.0.18): all three normal preview variants match v17 pixel-for-pixel. Mock checks confirm a one-digit steps change makes one glyph write, unchanged HR makes zero writes, duplicate field updates and minute fallback work, appearance edits repaint, weather failure/recovery works, stale callbacks are harmless in AOD, and both fonts pass 2,880 combined AOD minute callbacks plus 200 combined sleep/wake cycles. Native edit-resume delivery and real battery savings still need on-watch verification.
+MIT. See [LICENSE](LICENSE).
