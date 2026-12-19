@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Editable Infocal Classic watch face for Amazfit Balance 2 and Active Max",
   "scripts": {
-    "build": "node -r ./scripts/compact-tga.cjs ./node_modules/@zeppos/zeus-cli/bin/main.js build",
-    "preview": "node -r ./scripts/compact-tga.cjs -r ./scripts/preview-qr.cjs ./node_modules/@zeppos/zeus-cli/bin/main.js preview -t \"Amazfit Balance 2\"",
+    "build": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs build",
+    "preview": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs preview -t \"Amazfit Balance 2\"",
     "test": "node --test tests/*.test.cjs"
   },
   "devDependencies": {
